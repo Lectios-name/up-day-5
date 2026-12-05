@@ -32,6 +32,16 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_admin' => 'boolean',
         ];
+    }
+     public function getAuthIdentifierName()
+    {
+        return 'login';
+    }
+    
+    public function applications()
+    {
+        return $this->hasMany(Application::class);
     }
 }

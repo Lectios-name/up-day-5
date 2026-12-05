@@ -6,5 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Room extends Model
 {
-    //
+    protected $guarded = ['id'];
+
+    public function applications()
+    {
+        return $this->hasMany(Application::class);
+    }
 }

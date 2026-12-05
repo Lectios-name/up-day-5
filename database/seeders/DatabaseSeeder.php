@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Room;
 use Hash;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -33,5 +34,11 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('Demo20'),
             'is_admin' => true,
         ]);
+
+        Room::create(['title' => 'Конференц-зал №1', 'type' => 'аудитория']);
+        Room::create(['title' => 'Переговорная "Бизнес"', 'type' => 'аудитория']);
+        Room::create(['title' => 'Коворкинг "Открытое пространство"', 'type' => 'коворкинг']);
+        Room::create(['title' => 'Коворкинг "Тишина"', 'type' => 'коворкинг']);
+        Room::create(['title' => 'Кинозал "Без напитков"', 'type' => 'кинозал']);
     }
 }

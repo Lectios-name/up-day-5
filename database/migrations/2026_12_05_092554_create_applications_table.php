@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('applications', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('room_id')->constrained()->onDelete('cascade'); 
+            $table->date('start_date');
+            $table->string('payment_method');
+            $table->string('status')->default('Новая');
+            $table->text('review')->nullable();
             $table->timestamps();
         });
     }
